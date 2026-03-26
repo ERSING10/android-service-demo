@@ -20,9 +20,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // XMl baglantısı
         setContentView(R.layout.activity_main);
 
-        // Android 13 (TIRAMISU) ve üzeri için bildirim izni isteme penceresi
+        // Android 13 ve üzeri için bildirim izni isteme
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
         }
@@ -31,15 +32,15 @@ public class MainActivity extends AppCompatActivity {
         Button btnBound = findViewById(R.id.btnBound);
         Button btnForeground = findViewById(R.id.btnForeground);
 
-        // 1. Background Servis
+        //Background Servis
         btnBackground.setOnClickListener(v -> {
             Intent intent = new Intent(this, BackgroundService.class);
             startService(intent);
         });
 
-        // 2. Bound Servis Bağlantısı ve Butonu
+        //Bound Servis
         Intent boundIntent = new Intent(this, BoundService.class);
-        bindService(boundIntent, connection, Context.BIND_AUTO_CREATE);
+        bindService(boundIntent, connection, Context.BIND_AUTO_CREATE);//oto olustur
 
         btnBound.setOnClickListener(v -> {
             if (isBound) {
@@ -50,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 3. Foreground Servis
+        //Foreground Servis
         btnForeground.setOnClickListener(v -> {
             Intent intent = new Intent(this, ForegroundService.class);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -61,8 +62,8 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Bound servis ile aradaki köprüyü kuran ServiceConnection nesnesi
-    private ServiceConnection connection = new ServiceConnection() {
+    // Bound servis baglantı icin ServiceConnection nesnesi
+    private final ServiceConnection connection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName className, IBinder service) {
             BoundService.LocalBinder binder = (BoundService.LocalBinder) service;

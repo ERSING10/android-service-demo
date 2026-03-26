@@ -12,13 +12,12 @@ import androidx.core.app.NotificationCompat;
 public class ForegroundService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        // Android 8 ve üzeri için bildirim kanalı oluşturmak zorunlu
-        createNotificationChannel();
+        createNotificationChannel();//bildirim kanalı zrounlu
 
         Notification notification = new NotificationCompat.Builder(this, "CHANNEL_ID")
                 .setContentTitle("Foreground Servis")
                 .setContentText("Servis şu an ön planda çalışıyor.")
-                .setSmallIcon(android.R.drawable.ic_dialog_info) // Android'in kendi varsayılan ikonlarından biri
+                .setSmallIcon(android.R.drawable.ic_dialog_info) // Androidin varsayılan ikonlarından biri
                 .build();
 
         // Servisi ön plana alır ve bildirimi sisteme sabitler

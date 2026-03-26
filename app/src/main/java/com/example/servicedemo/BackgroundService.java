@@ -14,6 +14,6 @@ public class BackgroundService extends Service {
 
     @Override
     public IBinder onBind(Intent intent) {
-        return null; // Background serviste istemci bağlantısı olmaz, o yüzden null döneriz
+        return null; // Background serviste istemci bağlantısı olmaz o yüzden null
     }
 }
